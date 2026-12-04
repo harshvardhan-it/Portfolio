@@ -52,17 +52,9 @@ const credentials = [
   },
   {
     year: '2026',
-    label: 'GSA',
-    status: 'SELECTED · 2026',
-    title: 'Google Gemini Student Ambassador',
-    description: 'Selected as a Google Gemini Student Ambassador (GSA) for 2026, helping bring Gemini and practical AI experiences to students through campus engagement, content, and community-led activities.',
-    featured: true,
-  },
-  {
-    year: '2026',
-    label: 'HACKOVERFLOW 4.0',
+    label: 'HACKATHONS · 2026',
     status: 'HACKATHON · PARTICIPANT',
-    title: 'HackOverFlow',
+    title: 'HackOverFlow 4.0\nSIH\nTechnovision',
   },
 ];
 
@@ -71,7 +63,7 @@ export const Achievements: React.FC = () => {
   const internshipOrganization = internship?.company ?? 'Calderys India Refractories Ltd.';
 
   return (
-    <section id="achievements" className="py-24 relative bg-[#090909]" style={{ scrollMarginTop: '80px' }}>
+    <section id="achievements" className="py-16 relative bg-[#090909]" style={{ scrollMarginTop: '80px' }}>
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -125,23 +117,16 @@ export const Achievements: React.FC = () => {
               </div>
 
               <p className="text-sm text-gray-400 leading-relaxed">
-                Built and supported Power BI and Excel reporting workflows for operational asset and inventory data, improving tracking efficiency and reducing data inconsistencies.
+                Built and supported Power BI and Excel reporting workflows for operational asset, inventory and raw-material data.
               </p>
 
               <p className="text-[11px] font-mono text-gray-400 border-t border-white/8 pt-4">
                 Power BI <span aria-hidden="true">·</span> Excel <span aria-hidden="true">·</span> Data Analytics
               </p>
 
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <div className="rounded-xl border border-[#D4AF37]/20 bg-[#D4AF37]/5 p-3">
-                  <div className="text-xl font-bold font-mono text-[#F3E5AB]">+25%</div>
-                  <div className="mt-1 text-[10px] font-mono text-gray-400">tracking efficiency</div>
-                </div>
-                <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
-                  <div className="text-xl font-bold font-mono text-white">−20%</div>
-                  <div className="mt-1 text-[10px] font-mono text-gray-400">data inconsistencies</div>
-                </div>
-              </div>
+              <p className="text-[11px] font-mono text-gray-400 border-t border-white/8 pt-4">
+                              Scope: reporting, validation and visualization for asset, inventory and raw-material data
+                            </p>
             </div>
           </motion.article>
 
@@ -222,7 +207,7 @@ export const Achievements: React.FC = () => {
                     <span className="text-xs font-mono text-gray-500">{credential.year}</span>
                   </div>
                   <div className={`mt-5 text-xs font-mono font-semibold ${credential.featured ? 'text-[#F3E5AB]' : 'text-[#D4AF37]'}`}>{credential.status}</div>
-                  <h4 className="mt-2 text-base font-bold leading-snug text-white" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{credential.title}</h4>
+                  <h4 className="mt-2 text-base font-bold leading-snug text-white whitespace-pre-line" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{credential.title}</h4>
                   {credential.description && <p className="mt-3 text-sm leading-relaxed text-gray-400">{credential.description}</p>}
                   {credential.evidence && (
                     <a

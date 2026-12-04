@@ -35,7 +35,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
 
   // Typewriter state
   const [headlineIndex, setHeadlineIndex] = useState(0);
-  const [displayedHeadline, setDisplayedHeadline] = useState('');
+  const [displayedHeadline, setDisplayedHeadline] = useState(ROTATING_HEADLINES[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -327,7 +327,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
               }}
             >
               <h1
-                className="text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.03em] leading-[0.98] text-white"
+                              aria-label={`${PERSONAL_INFO.name} — AI, data and full-stack engineer. Building intelligent, data-driven applications.`}
+                              className="text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.03em] leading-[0.98] text-white"
                 style={{
                   fontFamily: "'Space Grotesk', sans-serif",
                 }}
@@ -360,7 +361,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
                     DATA ANALYST|
                     ================================================= */}
 
-                <span className="block mt-1 min-h-[1.08em] overflow-visible whitespace-nowrap">
+                <span className="block mt-1 min-h-[1.08em] overflow-visible whitespace-nowrap" aria-hidden="true">
 
                   <span className="inline-block">
 

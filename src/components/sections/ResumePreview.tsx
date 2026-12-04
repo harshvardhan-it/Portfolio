@@ -54,7 +54,7 @@ export const ResumePreview: React.FC = () => {
   };
 
   return (
-    <section id="resume" className="py-28 relative bg-[#090909]">
+    <section id="resume" className="py-16 relative bg-[#090909]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="no-print flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">

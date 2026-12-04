@@ -2,7 +2,7 @@ export interface ArchitectureNode {
   id: string;
   name: string;
   type: 'client' | 'gateway' | 'worker' | 'cache' | 'database' | 'ai';
-  latency: string;
+  latency?: string;
   description: string;
 }
 
@@ -81,14 +81,14 @@ export interface Testimonial {
 
 export const PERSONAL_INFO = {
   name: 'Harshvardhan Dubey',
-  title: 'AI/ML & Generative AI Developer | Azure (Foundational Learning)',
+  title: 'AI + Data + Full-Stack Engineer',
   shortBio: 'Final-year Information Technology student with hands-on experience in data analytics, business intelligence, and full-stack application development. Skilled in Python, SQL, FastAPI, React, and PostgreSQL, with experience building AI-powered analytics platforms and data-driven applications. Interested in developing intelligent software solutions using AI, Generative AI, and cloud technologies.',
   location: 'B.Tech Information Technology, SATI (2023-2027)',
   email: 'harshvardhan.dubey.it@gmail.com',
   github: 'https://github.com/harshvardhan-it',
-  linkedin: 'https://www.linkedin.com/in/harshvardhan-dubey-31051a294',
+  linkedin: 'https://www.linkedin.com/in/harshdubey-it/',
   resumeUrl: '/Harshvardhan_Resume.pdf',
-  status: 'Seeking internships and early-career roles in AI/ML, Generative AI, and AI software engineering; building Microsoft Azure fundamentals.',
+  status: 'Seeking internships and early-career roles in AI, data, and full-stack engineering. Open to remote and relocation.',
   metrics: [
     { label: 'Education', value: 'B.Tech IT' },
     { label: 'Institute', value: 'SATI' },
@@ -99,7 +99,7 @@ export const PERSONAL_INFO = {
 
 export const RECRUITER_FAST_PASS = {
   headline: 'Recruiter Summary — Harshvardhan Dubey',
-  roles: ['AI/ML Engineer', 'Generative AI Engineer', 'AI Software Engineer', 'Azure AI Engineer (Foundational Learning)'],
+  roles: ['AI + Data + Full-Stack Engineer', 'AI/ML Engineer', 'Generative AI Engineer'],
   topCapabilities: [
     'Builds React-based product experiences with a clear focus on usability and engineering structure',
     'Works with FastAPI, PostgreSQL, Python, and reporting tools to turn data into practical software features',
@@ -107,7 +107,7 @@ export const RECRUITER_FAST_PASS = {
     'Keeps technical claims grounded in portfolio projects, internship work, and interview-defensible implementation details'
   ],
   education: 'B.Tech Information Technology, Samrat Ashok Technological Institute (SATI), 2023-2027',
-  locationFlexibility: 'Seeking internships and early-career opportunities in AI/ML, Generative AI, and AI software engineering.',
+  locationFlexibility: 'Seeking internships and early-career roles in AI, data, and full-stack engineering.',
   workAuthorization: 'Open to student and early-career software engineering opportunities'
 };
 
@@ -146,12 +146,12 @@ export const PROJECTS: Project[] = [
     problem: 'The real business challenge was not just data volume. It was decision friction. Teams were collecting useful information, but the effort required to interpret it, summarize it, and turn it into a practical recommendation was too high. That gap creates delays, weakens confidence in decisions, and makes the value of the data far harder to realize.',
     solution: 'A user uploads a business dataset; FastAPI coordinates validation and deterministic/statistical analysis to create structured intelligence. The Groq layer then turns that grounded intelligence into an executive summary, recommendations, and an action plan. React, PostgreSQL, JWT, and PDF reporting complete a clear, secure path from input to a shareable decision artifact.',
     architectureNodes: [
-      { id: '1', name: 'Dataset Input', type: 'client', latency: '3ms', description: 'React-based experience for upload, review, and workflow navigation' },
-      { id: '2', name: 'FastAPI Backend', type: 'gateway', latency: '12ms', description: 'API layer for authentication, data handling, and orchestration' },
-      { id: '3', name: 'Analytics Engines', type: 'worker', latency: '24ms', description: 'Deterministic and statistical workflows for KPIs, anomalies, forecasts, risks, and root causes' },
-      { id: '4', name: 'Structured Intelligence', type: 'database', latency: '18ms', description: 'PostgreSQL-backed analysis context, report state, and decision inputs' },
-      { id: '5', name: 'Groq Reasoning Layer', type: 'ai', latency: '40ms', description: 'Grounded executive summaries, recommendations, and action-plan reasoning' },
-      { id: '6', name: 'Executive Output', type: 'gateway', latency: '8ms', description: 'Decision-ready dashboard and PDF report distribution' },
+      { id: '1', name: 'Dataset Input', type: 'client', description: 'React-based experience for upload, review, and workflow navigation' },
+      { id: '2', name: 'FastAPI Backend', type: 'gateway', description: 'API layer for authentication, data handling, and orchestration' },
+      { id: '3', name: 'Analytics Engines', type: 'worker', description: 'Deterministic and statistical workflows for KPIs, anomalies, forecasts, risks, and root causes' },
+      { id: '4', name: 'Structured Intelligence', type: 'database', description: 'PostgreSQL-backed analysis context, report state, and decision inputs' },
+      { id: '5', name: 'Groq Reasoning Layer', type: 'ai', description: 'Grounded executive summaries, recommendations, and action-plan reasoning' },
+      { id: '6', name: 'Executive Output', type: 'gateway', description: 'Decision-ready dashboard and PDF report distribution' },
     ],
     codeSnippets: [
       {
@@ -195,6 +195,80 @@ def analyze_dataset(payload: AnalysisRequest):
     demoUrl: 'https://neurosync-ui16.onrender.com'
   },
   {
+    id: 'mindvault',
+    title: 'MindVault',
+    tagline: 'Personal Knowledge Intelligence & Grounded Research Assistant',
+    category: 'AI Engineering',
+    featured: true,
+    image: '/assets/mindvault.png',
+    overview: 'MindVault turns notes, PDFs, DOCX files and saved web pages into a private, searchable knowledge base. A hybrid retrieval layer blends lexical and vector results, and a grounded assistant answers only from the passages it retrieved, with [Source N] citations. The same records feed a knowledge graph built from tags, explicit references and similarity.',
+    problem: 'Personal knowledge rarely fails because storage is unavailable. It fails because a note that was relevant months ago is hard to find, and because a chat answer can look helpful without coming from the user material at all. The product has to make a vault searchable by meaning and make every answer traceable to a specific passage.',
+    solution: 'Notes, PDFs and DOCX files are ingested and chunked, with embeddings stored in MongoDB Atlas alongside the text. FastAPI handles authentication, per-user scoping, ingestion, search and chat; React renders the library, reader, assistant and graph. Retrieval blends vector similarity with keyword scoring through reciprocal rank fusion, and the assistant generates from those chunks only, citing each one.',
+    architectureNodes: [
+      { id: '1', name: 'Vault Client', type: 'client', description: 'React library, reader, assistant and knowledge-graph views' },
+      { id: '2', name: 'API Layer', type: 'gateway', description: 'FastAPI routes for auth, per-user scoped documents, ingestion and chat' },
+      { id: '3', name: 'Ingest & Chunk', type: 'worker', description: 'PDF, DOCX and web-page extraction into readable chunks' },
+      { id: '4', name: 'Hybrid Retrieval', type: 'ai', description: 'Atlas vector search blended with keyword scoring via reciprocal rank fusion' },
+      { id: '5', name: 'Model Layer', type: 'ai', description: 'NVIDIA NIM embeddings for indexing and a grounded chat model for answers' },
+      { id: '6', name: 'MongoDB Atlas', type: 'database', description: 'Documents, chunks, embeddings and graph edges per user' }
+    ],
+    codeSnippets: [],
+    techStack: ['React', 'TypeScript', 'Vite', 'FastAPI', 'Python', 'MongoDB Atlas', 'NVIDIA NIM', 'Cytoscape.js'],
+    impactMetrics: [
+      'Retrieval blends lexical and vector results, so exact identifiers and natural-language questions both surface',
+      'Answers are generated only from retrieved passages, with [Source N] citations pointing back to the chunk used',
+      'Per-user data isolation enforced at the API layer with JWT authentication',
+      'One indexing path serves notes, uploaded documents and saved web links, so capture and search stay consistent'
+    ],
+    keyFeatures: [
+      'JWT authentication with per-user data isolation',
+      'Write notes, upload PDF and DOCX files, or extract a public web page',
+      'Hybrid search combining vector similarity with keyword scoring',
+      'Grounded assistant with clickable [Source N] citations and conversation history',
+      'Knowledge graph built from shared tags, references and cosine similarity',
+      'Optional GitHub, Google Drive and LinkedIn importers with explicit setup states when credentials are missing'
+    ],
+    tradeoffs: 'The design trades breadth of answer for traceability: the assistant is constrained to retrieved passages, which keeps claims grounded but means a thin retrieval result produces a thin answer. That makes chunking and ranking the product, not prompt wording. Atlas Vector Search also adds setup and cost overhead, and the free deployment keeps extracted text and vectors while uploaded binaries are ephemeral, which is documented rather than hidden.',
+    benchmarks: [],
+    githubUrl: 'https://github.com/harshvardhan-it/MindVault',
+    demoUrl: 'https://mindvault-web-app.onrender.com'
+  },
+  {
+    id: 'sssmp-portal',
+    title: 'SSSMP Portal',
+    tagline: 'Bilingual Digital Membership Registration & Management Platform',
+    category: 'Full-Stack Product',
+    featured: true,
+    image: '/assets/project_sssmp.png',
+    overview: 'A bilingual Hindi-English membership portal for a teachers’ organization in Madhya Pradesh. The product experience brings together public information, multi-step member registration, printable digital membership cards, and administrative views for the State → District → Block hierarchy.',
+    problem: 'Membership workflows need to be accessible to members while giving administrators a structured way to review and manage records across multiple organizational levels.',
+    solution: 'Built a responsive React and TypeScript interface with Hindi and English language support, guided registration, member-facing card views, and administrative dashboards for hierarchical member management.',
+    architectureNodes: [
+      { id: '1', name: 'Public Portal', type: 'client', description: 'Responsive bilingual pages for organization information and member access' },
+      { id: '2', name: 'Registration Flow', type: 'worker', description: 'Multi-step member registration with district, block, school, and designation details' },
+      { id: '3', name: 'Member Card View', type: 'client', description: 'Member-facing digital membership card with print support' },
+      { id: '4', name: 'Admin Dashboard', type: 'gateway', description: 'State, District, and Block-level member views with search, filtering, and approval actions' }
+    ],
+    codeSnippets: [],
+    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    impactMetrics: [
+      'Built and deployed a bilingual Hindi-English membership portal with responsive public pages, multi-step registration, subscription options, and printable digital membership cards.',
+      'Developed administrative dashboards for State, District, and Block-level member management, featuring search, filtering, approval workflows, and membership metrics.'
+    ],
+    keyFeatures: [
+      'Hindi-first interface with English language toggle',
+      'Multi-step membership registration',
+      'District and Block selection with member details',
+      'Printable digital membership cards',
+      'State, District, and Block-level administrative dashboards',
+      'Member search, filtering, approval actions, and dashboard metrics'
+    ],
+    tradeoffs: 'The implementation prioritizes a clear, accessible user experience and a reusable component structure. This entry covers the product surface — the bilingual interface, the registration flow and the membership cards — rather than the underlying services.',
+    benchmarks: [],
+    githubUrl: 'https://github.com/harshvardhan-it/sssmp-portal',
+    demoUrl: 'https://sssmp-frontend.onrender.com'
+  },
+  {
     id: 'pahchanai',
     title: 'PahchanAI',
     tagline: 'Face Recognition & Identity Matching System',
@@ -205,11 +279,11 @@ def analyze_dataset(payload: AnalysisRequest):
     problem: 'Finding a potential identity match across stored missing-person records requires a repeatable way to detect faces, represent them as embeddings, and retrieve visually similar candidates for human review.',
     solution: 'PahchanAI uses OpenCV for image processing, FaceNet for facial feature embeddings, and FAISS for similarity search, then presents potential matches through a web platform for review. The pipeline remains explicit: image processing → embedding → similarity search → match review.',
     architectureNodes: [
-      { id: '1', name: 'Image Input', type: 'client', latency: '2ms', description: 'Web interface for image submission and match review' },
-      { id: '2', name: 'OpenCV Detection', type: 'gateway', latency: '10ms', description: 'Image preprocessing and face-detection handoff' },
-      { id: '3', name: 'FaceNet Embeddings', type: 'worker', latency: '20ms', description: 'Converts detected faces into comparable vector embeddings' },
-      { id: '4', name: 'FAISS Similarity Search', type: 'ai', latency: '35ms', description: 'Finds the nearest candidates across the indexed face vectors' },
-      { id: '5', name: 'Identity Matches', type: 'database', latency: '15ms', description: 'Reference records and match results for recognition review' },
+      { id: '1', name: 'Image Input', type: 'client', description: 'Web interface for image submission and match review' },
+      { id: '2', name: 'OpenCV Detection', type: 'gateway', description: 'Image preprocessing and face-detection handoff' },
+      { id: '3', name: 'FaceNet Embeddings', type: 'worker', description: 'Converts detected faces into comparable vector embeddings' },
+      { id: '4', name: 'FAISS Similarity Search', type: 'ai', description: 'Finds the nearest candidates across the indexed face vectors' },
+      { id: '5', name: 'Identity Matches', type: 'database', description: 'Reference records and match results for recognition review' },
     ],
     codeSnippets: [
       {
@@ -240,41 +314,6 @@ def analyze_dataset(payload: AnalysisRequest):
     githubUrl: 'https://github.com/harshvardhan-it/PahchanAI',
     demoUrl: 'https://pahchan-ai.vercel.app/'
   },
-  {
-    id: 'sssmp-portal',
-    title: 'SSSMP Portal',
-    tagline: 'Bilingual Digital Membership Registration & Management Platform',
-    category: 'Full-Stack Product',
-    featured: true,
-    image: '/assets/project_sssmp.png',
-    overview: 'A bilingual Hindi-English membership portal for a teachers’ organization in Madhya Pradesh. The product experience brings together public information, multi-step member registration, printable digital membership cards, and administrative views for the State → District → Block hierarchy.',
-    problem: 'Membership workflows need to be accessible to members while giving administrators a structured way to review and manage records across multiple organizational levels.',
-    solution: 'Built a responsive React and TypeScript interface with Hindi and English language support, guided registration, member-facing card views, and administrative dashboards for hierarchical member management.',
-    architectureNodes: [
-      { id: '1', name: 'Public Portal', type: 'client', latency: '—', description: 'Responsive bilingual pages for organization information and member access' },
-      { id: '2', name: 'Registration Flow', type: 'worker', latency: '—', description: 'Multi-step member registration with district, block, school, and designation details' },
-      { id: '3', name: 'Member Card View', type: 'client', latency: '—', description: 'Member-facing digital membership card with print support' },
-      { id: '4', name: 'Admin Dashboard', type: 'gateway', latency: '—', description: 'State, District, and Block-level member views with search, filtering, and approval actions' }
-    ],
-    codeSnippets: [],
-    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    impactMetrics: [
-      'Built and deployed a bilingual Hindi-English membership portal with responsive public pages, multi-step registration, subscription options, and printable digital membership cards.',
-      'Developed administrative dashboards for State, District, and Block-level member management, featuring search, filtering, approval workflows, and membership metrics.'
-    ],
-    keyFeatures: [
-      'Hindi-first interface with English language toggle',
-      'Multi-step membership registration',
-      'District and Block selection with member details',
-      'Printable digital membership cards',
-      'State, District, and Block-level administrative dashboards',
-      'Member search, filtering, approval actions, and dashboard metrics'
-    ],
-    tradeoffs: 'The implementation prioritizes a clear, accessible user experience and a reusable component structure. The frontend is built with React and TypeScript; backend services and integrations should be described separately from the completed interface.',
-    benchmarks: [],
-    githubUrl: 'https://github.com/harshvardhan-it/sssmp-portal',
-    demoUrl: ''
-  }
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
@@ -284,7 +323,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: 'Google Student Ambassador Program',
     type: 'Leadership',
     location: 'SATI, Vidisha, India',
-    description: 'Student Ambassador representing Google Gemini through student engagement and practical Generative AI activities. GSA ID: 12669.',
+    description: 'Student Ambassador representing Google Gemini through student engagement and practical Generative AI activities.',
     impactHighlights: [
       'Represent Google as a Student Ambassador, promoting Google Gemini and practical Generative AI adoption through student engagement and community activities.',
       'Participated in student-facing initiatives including Gemini Product Trial and Build Night featuring Nano Banana, encouraging hands-on exploration of Google’s AI tools.'
@@ -332,6 +371,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
     description: 'Working with structured data storage, data modeling, and reporting-oriented database design.',
     skills: [
       { id: 'postgres', name: 'PostgreSQL', level: 'Proficient', experience: 'Used in NeuroSync and analytics-focused work', highlight: 'Structured storage, report state, and relational data design', usedInProjectIds: ['neurosync'] },
+      { id: 'mongodb', name: 'MongoDB', level: 'Proficient', experience: 'Used in MindVault for document, chunk and embedding storage', highlight: 'Document modeling and per-user data isolation', usedInProjectIds: ['mindvault'] },
       { id: 'mysql', name: 'MySQL', level: 'Proficient', experience: 'Used in analytics and reporting workflows', highlight: 'Relational query design and cross-system reporting', usedInProjectIds: [] },
       { id: 'sqlite', name: 'SQLite', level: 'Proficient', experience: 'Used for lightweight dataset storage and prototyping', highlight: 'Quick local persistence for data cleanup and analysis', usedInProjectIds: [] },
       { id: 'sql', name: 'SQL', level: 'Proficient', experience: 'Used in reporting and data organization tasks', highlight: 'Basic query design and data shaping', usedInProjectIds: [] },

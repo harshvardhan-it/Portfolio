@@ -21,7 +21,7 @@ export const Philosophy: React.FC = () => {
     { label: 'Primary Focus', value: 'AI + Full-Stack' },
   ];
   return (
-    <section id="about" className="py-24 relative bg-[#090909]">
+    <section id="about" className="py-16 relative bg-[#090909]">
       {/* Subtle section separator */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
 

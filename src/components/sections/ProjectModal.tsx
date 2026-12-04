@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, CheckCircle2, Cpu, AlertTriangle, BarChart2 } from 'lucide-react';
 import type { Project } from '../../data/portfolioData';
@@ -13,11 +13,23 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!project) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    closeRef.current?.focus();
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
+      <div role="dialog" aria-modal="true" aria-label={`${project.title} — case study`} className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -26,7 +38,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         >
           {/* Close Button */}
           <button
+            ref={closeRef}
             onClick={onClose}
+            aria-label="Close case study"
             className="absolute top-6 right-6 p-2 rounded-full bg-white/10 text-gray-300 hover:text-white hover:bg-white/20 transition-colors z-20"
           >
             <X className="w-5 h-5" />
@@ -116,7 +130,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {/* Impact Metrics */}
           <div className="p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
             <h4 className="text-sm font-mono font-semibold text-white tracking-wider">
-              QUANTIFIABLE BUSINESS IMPACT:
+              OUTCOME:
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {project.impactMetrics.map((metric, idx) => (

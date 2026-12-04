@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-gray-300">SYSTEMS OPERATIONAL</span>
             </div>
-            <div className="text-gray-500">
+            <div className="text-gray-500 print:hidden">
               SYS_TIME: <span className="text-[#D4AF37]">{time || '--:--:--'} LOCAL</span>
             </div>
           </div>
@@ -49,7 +49,7 @@ export const Footer: React.FC = () => {
 
         {/* Sub-footer copyright */}
         <div className="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500 text-[11px]">
-          <p>© 2026 {PERSONAL_INFO.name}. Engineered with React, Next-gen Framer Motion & Tailwind CSS.</p>
+          <p>© 2026 {PERSONAL_INFO.name}. Engineered with React, Framer Motion & Tailwind CSS.</p>
           <p>Built for hiring conversations across software, backend, AI, and product engineering teams.</p>
         </div>
       </div>

@@ -10,7 +10,7 @@ export const Projects: React.FC = () => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   return (
-    <section id="projects" className="py-24 relative bg-[#090909]">
+    <section id="projects" className="py-16 relative bg-[#090909]">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -32,7 +32,7 @@ export const Projects: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm text-gray-400 font-mono max-w-xs leading-relaxed">
-            Each case study shows the tradeoff, the implementation, and the measurable outcome.
+            Each case study shows the tradeoff, the implementation, and the outcome.
           </p>
         </motion.div>
 

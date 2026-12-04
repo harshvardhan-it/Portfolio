@@ -14,6 +14,7 @@ import { Education } from './components/sections/Education';
 import { ResumePreview } from './components/sections/ResumePreview';
 import { Testimonials } from './components/sections/Testimonials';
 import { Contact } from './components/sections/Contact';
+import { NotFoundPage } from './components/sections/NotFoundPage';
 
 export function App() {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
@@ -33,6 +34,9 @@ export function App() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
+  if (!isHome) return <NotFoundPage />;
 
   return (
     <div className="min-h-screen bg-[#090909] text-[#F5F5F5] font-sans antialiased selection:bg-[#D4AF37]/30 selection:text-white">

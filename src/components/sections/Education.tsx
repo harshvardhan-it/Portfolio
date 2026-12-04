@@ -5,7 +5,7 @@ import { EDUCATION_TIMELINE } from '../../data/portfolioData';
 
 export const Education: React.FC = () => {
   return (
-    <section id="education" className="py-24 relative bg-[#090909]">
+    <section id="education" className="py-16 relative bg-[#090909]">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

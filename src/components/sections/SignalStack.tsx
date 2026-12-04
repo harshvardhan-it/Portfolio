@@ -27,7 +27,7 @@ const points = [
 
 export const SignalStack: React.FC = () => {
   return (
-    <section id="signal" className="py-24 relative bg-[#090909]">
+    <section id="signal" className="py-16 relative bg-[#090909]">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -39,7 +39,7 @@ export const SignalStack: React.FC = () => {
           className="max-w-3xl mb-12"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#D4AF37]">
-            01.5 / HOW I THINK ABOUT BUILDING
+            HOW I THINK ABOUT BUILDING
           </div>
           <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-white tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
             The stack gets attention. The <span className="text-gold-gradient">thinking</span> earns trust.

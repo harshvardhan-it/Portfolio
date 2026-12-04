@@ -19,12 +19,12 @@ const capabilityCategories: TechCategory[] = [
   {
     title: 'Data & Analytics',
     description: 'Turning operational data into clean reporting, useful analysis, and decision-ready signals.',
-    skills: skills('python-lang', 'sql', 'datamodels', 'excel', 'powerbi', 'reporting'),
+    skills: skills('python-lang', 'sql', 'datamodels', 'excel', 'powerbi', 'reporting', 'mongodb'),
   },
   {
     title: 'Full Stack',
     description: 'Designing product interfaces, APIs, authentication, and data layers as one coherent system.',
-    skills: skills('react', 'tailwind', 'typescript', 'fastapi', 'apis', 'auth', 'postgres'),
+    skills: skills('react', 'tailwind', 'typescript', 'fastapi', 'apis', 'auth', 'postgres', 'mongodb'),
   },
   {
     title: 'Tools / Infrastructure',
@@ -45,7 +45,7 @@ export const TechMatrix: React.FC = () => {
   }));
 
   return (
-    <section id="tech" className="py-28 relative bg-[#090909]">
+    <section id="tech" className="py-16 relative bg-[#090909]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="space-y-4 max-w-3xl mb-12">

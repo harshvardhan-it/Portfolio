@@ -28,7 +28,7 @@ export const ArchitectureVisualizer: React.FC<ArchitectureVisualizerProps> = ({ 
         <div className="flex items-center gap-2 font-mono text-xs text-[#D4AF37] font-semibold">
           <Activity className="w-4 h-4" /> INTERACTIVE SYSTEM PIPELINE ARCHITECTURE
         </div>
-        <span className="text-[10px] font-mono text-gray-500">Click nodes to inspect latency & metrics</span>
+        <span className="text-[10px] font-mono text-gray-500">Click nodes to inspect each stage</span>
       </div>
 
       {/* Nodes Flow Line */}
@@ -51,9 +51,11 @@ export const ArchitectureVisualizer: React.FC<ArchitectureVisualizerProps> = ({ 
                 <div className="p-1.5 rounded-lg bg-black/40 border border-white/10">
                   {getIcon(node.type)}
                 </div>
-                <span className="font-mono text-[10px] text-gray-400 bg-white/5 px-1.5 py-0.5 rounded">
-                  {node.latency}
-                </span>
+                {node.latency && (
+                                  <span className="font-mono text-[10px] text-gray-400 bg-white/5 px-1.5 py-0.5 rounded">
+                                    {node.latency}
+                                  </span>
+                                )}
               </div>
               <div className="font-display text-xs font-bold text-white truncate">
                 {node.name}
@@ -81,7 +83,9 @@ export const ArchitectureVisualizer: React.FC<ArchitectureVisualizerProps> = ({ 
         >
           <div className="flex items-center justify-between text-gray-300">
             <span className="text-[#D4AF37] font-semibold">SELECTED NODE: {selectedNode.name}</span>
+            {selectedNode.latency && (
             <span className="text-emerald-400">P99 LATENCY: {selectedNode.latency}</span>
+          )}
           </div>
           <p className="text-gray-400 font-sans leading-relaxed">
             {selectedNode.description}

@@ -10,7 +10,7 @@ const formatExternalLabel = (url: string) =>
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
-  const [formStatus, setFormStatus] = useState<'idle' | 'opening' | 'opened' | 'error'>('idle');
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'opening' | 'opened' | 'sent' | 'error'>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const githubLabel = formatExternalLabel(PERSONAL_INFO.github);
   const linkedinLabel = formatExternalLabel(PERSONAL_INFO.linkedin);
@@ -37,7 +37,9 @@ export const Contact: React.FC = () => {
     setFormStatus('idle');
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const contactEndpoint: string | undefined = (import.meta as any).env?.VITE_CONTACT_ENDPOINT;
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Record<string, string> = {};
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -65,6 +67,28 @@ export const Contact: React.FC = () => {
       formData.message.trim(),
     ].join('\n');
 
+    if (contactEndpoint) {
+      setFormStatus('sending');
+      try {
+        const res = await fetch(contactEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: formData.name.trim(),
+            company: formData.company.trim(),
+            email: formData.email.trim(),
+            roleType: formData.roleType,
+            message: formData.message.trim(),
+          }),
+        });
+        if (!res.ok) throw new Error('Request failed');
+        setFormStatus('sent');
+      } catch {
+        setFormStatus('error');
+      }
+      return;
+    }
+
     try {
       setFormStatus('opening');
       window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -75,12 +99,12 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-28 relative bg-[#090909]">
+    <section id="contact" className="py-16 relative bg-[#090909]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="space-y-4 max-w-3xl mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#D4AF37]">
-            09 // INITIATE RECRUITMENT & COLLABORATION
+            08 // INITIATE RECRUITMENT & COLLABORATION
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold font-display text-white tracking-tight">
             Let&apos;s build something <span className="text-gold-gradient">intelligent</span>.
@@ -249,13 +273,29 @@ export const Contact: React.FC = () => {
                     {errors.message && <p id="contact-message-error" className="text-xs font-mono text-[#F3E5AB]">{errors.message}</p>}
                   </div>
 
-                  <MagneticButton type="submit" disabled={formStatus === 'opening'} variant="gold" className="w-full" icon={<Send className="w-4 h-4" />}>
-                    {formStatus === 'opening' ? 'Opening Email Client...' : 'Transmit Direct Message'}
+                  <MagneticButton
+                    type="submit"
+                    disabled={formStatus === 'sending' || formStatus === 'opening'}
+                    variant="gold"
+                    className="w-full"
+                    icon={<Send className="w-4 h-4" />}
+                  >
+                    {formStatus === 'sending'
+                      ? 'Sending...'
+                      : formStatus === 'sent'
+                        ? 'Message Sent'
+                        : formStatus === 'opening'
+                          ? 'Opening Email Client...'
+                          : contactEndpoint
+                            ? 'Send Message'
+                            : 'Open Email Client'}
                   </MagneticButton>
                   <p aria-live="polite" className={`text-xs font-mono ${formStatus === 'error' ? 'text-[#F3E5AB]' : 'text-gray-400'}`}>
+                    {formStatus === 'sending' && 'Sending your message...'}
+                    {formStatus === 'sent' && 'Message sent. I will reply to the email address you provided.'}
                     {formStatus === 'opening' && 'Email client opened with your inquiry.'}
                     {formStatus === 'opened' && 'Email client opened with your inquiry.'}
-                    {formStatus === 'error' && 'Unable to open your email client. Please use the direct email address instead.'}
+                    {formStatus === 'error' && 'Could not send that. Use the direct email address on the left instead.'}
                   </p>
                 </form>
             </SpotlightCard>
