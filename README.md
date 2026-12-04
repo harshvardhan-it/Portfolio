@@ -3,9 +3,9 @@
 > **AI/ML • Generative AI • Full-Stack Engineering**  
 > Building practical software that turns data, AI, and thoughtful engineering into useful products.
 
-[![Portfolio](https://img.shields.io/badge/Live%20Portfolio-Visit%20Website-8B5CF6?style=for-the-badge)](https://harsh-portfolio-sdm2.onrender.com/)
+[![Portfolio](https://img.shields.io/badge/Live%20Portfolio-Visit%20Website-6B1F2A?style=for-the-badge)](https://harsh-portfolio-sdm2.onrender.com/)
 [![GitHub](https://img.shields.io/badge/GitHub-harshvardhan--it-181717?style=for-the-badge&logo=github)](https://github.com/harshvardhan-it)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/harshdubey-it/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-181717?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/harshdubey-it/)
 
 ---
 
@@ -26,7 +26,7 @@ An AI-assisted analytics platform that turns uploaded business datasets into dec
 - **Stack:** React, FastAPI, Python, Pandas, PostgreSQL, JWT, Groq
 - **Highlights:** Dataset ingestion, structured analytics, AI-assisted executive summaries, and PDF reporting
 - **Repository:** [harshvardhan-it/NeuroSync](https://github.com/harshvardhan-it/NeuroSync)
-- **Live application:** [neurosync-ui16.onrender.com](https://neurosync-ui16.onrender.com)
+- **Live application:** [neuro-sync-phi.vercel.app](https://neuro-sync-phi.vercel.app)
 
 ### PahchanAI — Face Recognition & Identity Matching
 
@@ -39,11 +39,21 @@ A computer-vision project that combines face detection, facial embeddings, and v
 
 ### SSSMP Portal — Bilingual Membership Platform
 
-A Hindi-English membership portal for a teachers’ organization in Madhya Pradesh, with public information, guided member registration, printable digital membership cards, and State → District → Block administrative views.
+A Hindi-English membership portal for a teachers’ organization in Madhya Pradesh, with public information, guided member registration, printable digital membership cards, and a separate Express/MongoDB backend for members, locations, admin, memberships, and test-mode payments.
 
-- **Stack:** React, TypeScript, Vite, Tailwind CSS
-- **Highlights:** Hindi-first interface, language toggle, multi-step registration, member cards, and hierarchical administration
+- **Stack:** React, TypeScript, Vite, Tailwind CSS; Node.js, Express, MongoDB
+- **Highlights:** Hindi-first interface, language toggle, multi-step registration, printable membership cards, and backend workflows for members, locations, admin, memberships, and renewals
 - **Repository:** [harshvardhan-it/sssmp-portal](https://github.com/harshvardhan-it/sssmp-portal)
+- **Live application:** [sssmp-frontend.onrender.com](https://sssmp-frontend.onrender.com)
+
+### MindVault — AI Personal Knowledge Management
+
+An AI-powered knowledge base for notes, PDFs, DOCX, and web pages, with MongoDB Atlas Vector Search, hybrid keyword + vector retrieval, a grounded NVIDIA assistant with `[Source N]` citations, and a React 19/TypeScript frontend backed by FastAPI.
+
+- **Stack:** React 19, TypeScript, FastAPI, Python, MongoDB Atlas, NVIDIA NIM
+- **Highlights:** Per-user isolation, PDF/DOCX/web capture, hybrid RRF search, knowledge graph, and grounded citations
+- **Repository:** [harshvardhan-it/MindVault](https://github.com/harshvardhan-it/MindVault)
+- **Live application:** [mindvault-web-app.onrender.com](https://mindvault-web-app.onrender.com)
 
 ## Experience & Leadership
 
